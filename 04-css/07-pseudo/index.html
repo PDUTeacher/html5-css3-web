@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Профіль гравця</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* загальні стилі */
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            padding-top: 40px;
+            background-image: linear-gradient(rgb(186, 234, 248), rgb(234, 245, 140));
+            color: rgb(19, 19, 19);
+        }
+        .press-start-2p-regular {
+            font-family: "Press Start 2P", system-ui;
+            font-weight: 400;
+            font-style: normal;
+        }
+        .wb-80 {
+            width: 80%;
+            background-color: rgba(25, 25, 25, 0.1);
+            padding: 20px;            
+            margin: 0 auto;
+        }
+
+        /* тема сторінки: світла-темна */
+        body > input {display: none;}
+        body > label {
+            cursor: pointer;
+            user-select: none;
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5em;
+        }
+        body > label::after {
+            content: "🌑"; 
+            display: inline; 
+        }
+        body > label::before {
+            content: "☀️";
+            display: none;            
+        }
+        body > input:checked + label::after {
+            display: none;
+        }
+        body > input:checked + label::before {
+            display: inline;
+        }
+        #color-toggle:checked ~ .container {            
+            background-image: linear-gradient(rgb(0, 4, 62), rgb(13, 13, 13));
+            color: white;
+        }
+        #color-toggle:checked ~ div header h1 {
+            color: rgb(245, 72, 72);
+        }
+        #color-toggle:checked ~ .container .wb-80 {        
+            background-color: rgba(255, 255, 255, 0.1);       
+        }
+        
+        /* --- header --- */
+        header {
+            text-align: center;
+            border-radius: 5px;
+        }
+        h1 {
+            color: rgb(53, 15, 15);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        /* --- main --- */
+        .container main {
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* --- achievement --- */
+        .achievement h2 {
+            position: relative;
+        }
+        .achievement h2:hover::before {
+            content: "Мої досягнення за серпень!";
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background-color: gray;
+            padding: 5px;
+            font-size: 0.5em;
+        }
+
+        /* --- inventory --- */
+        .inventory-list ul {
+            display: none;
+        }
+        .inventory-list input:checked ~ ul {
+            display: block;
+        }
+        .inventory-list label::before {
+            content: "➕";            
+        }
+        .inventory-list label::after {
+            content: "➖";
+            display: none;
+        }
+        .inventory-list input {
+            display: none;
+        }
+        .inventory-list input:checked + label::before {
+            display: none;
+        }
+        .inventory-list input:checked + label::after {
+            display: inline;
+        }
+
+        /* --- footer --- */
+        footer {
+            background-color: rgba(25, 25, 25, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <input type="checkbox" id="color-toggle">
+    <label for="color-toggle"></label>
+ 
+    <div class="container press-start-2p-regular">
+        <header class="wb-80">
+            <h1>Профіль гравця: CyberNinja1001</h1>
+            <p>Статус: В мережі</p>
+        </header>
+        <main class="wb-80">
+            <section class="achievement">
+                <h2>Досягнення</h2>
+                <ul>
+                    <li>Пройдено "Лабіринт тіней"</li>
+                    <li>Перемого над босом "Темний Змій"</li>
+                    <li>Зібрано 1100 кристалів</li>
+                    <li>Відкрито таєний рівень</li>                    
+                </ul>
+            </section>
+            <section class="inventory">
+                <h2>Інвентар</h2>
+                <ul class="inventory-list">
+                    <li>
+                        Меч Світанків
+                        <input type="checkbox" id="sword-toogle">
+                        <label for="sword-toogle"></label>
+                        <ul>
+                            <li>Атака: +15</li>
+                            <li>Швидкість: +5</li>
+                            <li>Особливість: Вогняний удар</li>
+                        </ul> 
+                    </li>
+                    <li>
+                        Зелений еліксир
+                        <input type="checkbox" id="green-elixir">
+                        <label for="green-elixir"></label>
+                        <ul>
+                            <li>Відновлення: +50 HP</li>
+                            <li>Тривалість: 33 секунд</li>
+                            <li>Особливість: Збільшує швидкість</li>
+                        </ul>
+                    </li>
+                    <li>Мігічний щит</li>
+                    <li>Срібний ключ</li>
+                    <li>Книга Тіней</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Корисні посилання</h2>
+                <!-- TODO:  додати посилання -->
+                <a href="">1</a>
+                <a href="">2</a>
+            </section>
+            
+            <p>Завдання виконано!</p>
+        </main>
+        <footer class="wb-80">
+            <p>Ігровий процес: 2025</p>
+        </footer>
+    </div>
+
+</body>
+</html>
