@@ -1,3 +1,4 @@
 .git
 info
-file001
+*.mp4
+*.webm
